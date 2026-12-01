@@ -1,0 +1,15 @@
+{
+  "name": "gridstatus-plugins",
+  "description": "Grid Status plugins for AI assistants",
+  "owner": {
+    "name": "Grid Status",
+    "email": "support@gridstatus.io"
+  },
+  "plugins": [
+    {
+      "name": "gridstatus",
+      "source": "./plugins/gridstatus",
+      "description": "Electricity grid data from North American ISOs and the EIA, through the Grid Status MCP server"
+    }
+  ]
+}
