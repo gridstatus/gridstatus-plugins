@@ -5,7 +5,7 @@
 // directory, and every plugin is listed in all three marketplace files.
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { join } from "node:path";
+import { join, resolve, relative, isAbsolute } from "node:path";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
@@ -55,15 +55,37 @@ for (const plugin of plugins) {
     if (tool === "codex" && !manifest.description) {
       err(`${plugin}: codex manifest requires description`);
     }
-    // Codex only loads skills, and only via an explicit manifest pointer —
-    // without it the plugin installs but does nothing there.
+    // Codex supports skills and MCP servers; this compatibility manifest
+    // must explicitly reference the components included in the package.
     if (tool === "codex" && existsSync(join(root, "plugins", plugin, "skills")) && !manifest.skills) {
       err(`${plugin}: has skills/ but codex manifest is missing "skills": "./skills/"`);
     }
-    // Cursor reads mcp.json, not .mcp.json — sharing one file requires the
-    // manifest to point at it.
-    if (tool === "cursor" && existsSync(join(root, "plugins", plugin, ".mcp.json")) && !manifest.mcpServers) {
-      err(`${plugin}: has .mcp.json but cursor manifest is missing "mcpServers": "./.mcp.json"`);
+    // Both clients need a reference to the shared MCP configuration.
+    if (["cursor", "codex"].includes(tool) && existsSync(join(root, "plugins", plugin, ".mcp.json")) && !manifest.mcpServers) {
+      err(`${plugin}: has .mcp.json but ${tool} manifest is missing "mcpServers": "./.mcp.json"`);
+    }
+    if (tool === "codex") {
+      const pluginRoot = join(root, "plugins", plugin);
+      const references = {
+        skills: manifest.skills,
+        mcpServers: manifest.mcpServers,
+        apps: manifest.apps,
+        hooks: manifest.hooks,
+        "interface.composerIcon": manifest.interface?.composerIcon,
+        "interface.logo": manifest.interface?.logo,
+      };
+      for (const [field, value] of Object.entries(references)) {
+        // Inline configuration is allowed; only path references need files.
+        for (const ref of [value].flat().filter((v) => typeof v === "string")) {
+          const target = resolve(pluginRoot, ref);
+          const local = relative(pluginRoot, target);
+          if (!ref.startsWith("./") || local === ".." || local.startsWith("../") || isAbsolute(local)) {
+            err(`${plugin}: codex ${field} must reference a path inside the plugin starting with "./" (${ref})`);
+          } else if (!existsSync(target)) {
+            err(`${plugin}: codex ${field} references a missing path (${ref})`);
+          }
+        }
+      }
     }
     if (!listed[tool].has(plugin)) {
       err(`${plugin}: not listed in ${marketplaceFiles[tool]}`);
