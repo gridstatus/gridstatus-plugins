@@ -1,0 +1,16 @@
+{
+  "name": "gridstatus",
+  "displayName": "Grid Status",
+  "version": "1.0.0",
+  "description": "Query real-time and historical electricity grid data from North American ISOs and the EIA: prices, load, fuel mix, forecasts and interconnection queues.",
+  "author": {
+    "name": "Grid Status",
+    "email": "support@gridstatus.io",
+    "url": "https://www.gridstatus.io"
+  },
+  "homepage": "https://docs.gridstatus.io/developers/ai-agents/mcp-server",
+  "repository": "https://github.com/gridstatus/gridstatus-plugins",
+  "license": "BSD-3-Clause",
+  "privacyPolicyUrl": "https://www.gridstatus.io/privacy-policy",
+  "keywords": ["electricity", "energy", "power grid", "power markets", "lmp", "load", "fuel mix", "interconnection queue", "ercot", "caiso", "pjm", "miso", "nyiso", "eia"]
+}

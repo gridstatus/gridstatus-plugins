@@ -1,0 +1,101 @@
+{
+  "name": "gridstatus",
+  "version": "1.0.0",
+  "description": "Query real-time and historical electricity grid data from North American ISOs and the EIA: prices, load, fuel mix, forecasts and interconnection queues.",
+  "author": {
+    "name": "Grid Status",
+    "email": "support@gridstatus.io",
+    "url": "https://www.gridstatus.io"
+  },
+  "homepage": "https://docs.gridstatus.io/developers/ai-agents/mcp-server",
+  "repository": "https://github.com/gridstatus/gridstatus-plugins",
+  "license": "BSD-3-Clause",
+  "keywords": ["electricity", "energy", "power grid", "power markets", "lmp", "load", "fuel mix", "interconnection queue", "ercot", "caiso", "pjm", "miso", "nyiso", "eia"],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Grid Status",
+    "shortDescription": "Power grid and market data",
+    "longDescription": "Grid Status has real-time and historical electricity grid data from the EIA and from North American ISOs, including CAISO, ERCOT, ISO-NE, MISO, NYISO, PJM, SPP, IESO and AESO. Ask about prices, load, fuel mix or forecasts, and the assistant finds the right dataset, queries it and answers with the numbers.\n\nIt can search datasets and their columns, then fetch rows with time ranges, filters and resampling. For bigger questions, it can run read-only SQL across datasets for aggregates, rankings and joins. It can also search interconnection queues for planned plants, their capacity and expected online dates. Other tools read Grid Status Insights posts and the dashboards saved to your account, return download links for daily bulk CSV exports, and search the Grid Status docs.\n\nSign in with your Grid Status account. There's no API key to create or paste. It works on every Grid Status plan, including Free, and sees the same datasets and features your plan includes. Dashboards, bulk CSV exports and SQL need a plan that includes them.\n\nAll tools are read-only except one, which sends a bug report or suggestion to the Grid Status team. No tool changes your account or dashboards.",
+    "developerName": "Grid Status",
+    "category": "Productivity",
+    "capabilities": [
+      "Search grid datasets and their columns",
+      "Query rows with time ranges, filters and resampling",
+      "Run read-only SQL across datasets",
+      "Search interconnection queues",
+      "Read Grid Status Insights posts",
+      "Read your saved dashboards",
+      "Get bulk CSV export links",
+      "Search the Grid Status docs"
+    ],
+    "websiteURL": "https://www.gridstatus.io",
+    "supportURL": "https://www.gridstatus.io/contact",
+    "privacyPolicyURL": "https://www.gridstatus.io/privacy-policy",
+    "termsOfServiceURL": "https://www.gridstatus.io/legal/terms_of_use.pdf",
+    "defaultPrompt": [
+      "What were ERCOT's highest real-time prices last week, and what was load in those hours?",
+      "How has solar's share of CAISO midday generation changed over the past two years?",
+      "List battery projects over 100 MW in the MISO interconnection queue."
+    ],
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Fetch recent rows from a dataset",
+              "prompt": "Show the latest hourly fuel mix for CAISO.",
+              "tools_triggered": "gridstatus_search_datasets, gridstatus_query_dataset",
+              "expected_behavior": "Finds the CAISO fuel mix dataset and returns the most recent hours of generation by fuel type."
+            },
+            {
+              "description": "Answer an aggregate question with SQL",
+              "prompt": "What was ERCOT's peak load in November 2026, and when did it happen?",
+              "tools_triggered": "gridstatus_search_datasets, gridstatus_run_sql",
+              "expected_behavior": "Reports a peak of about 66,111 MW at 2:35 PM Central time on November 2, 2026."
+            },
+            {
+              "description": "Search an interconnection queue",
+              "prompt": "List battery storage projects over 100 MW in the MISO interconnection queue with expected online dates in 2027.",
+              "tools_triggered": "gridstatus_search_interconnection_queue",
+              "expected_behavior": "Lists matching MISO projects with their capacity, status and expected online dates."
+            },
+            {
+              "description": "Summarize Grid Status Insights posts",
+              "prompt": "Summarize what Grid Status Insights has written about PJM's capacity auctions.",
+              "tools_triggered": "gridstatus_search_insights, gridstatus_get_insight",
+              "expected_behavior": "Finds relevant Insights posts and summarizes them with links to each post."
+            },
+            {
+              "description": "Read a saved dashboard",
+              "prompt": "Open my ERCOT Demo Dashboard and describe what it shows.",
+              "tools_triggered": "gridstatus_list_dashboards, gridstatus_get_dashboard",
+              "expected_behavior": "Finds the dashboard saved to the test account and describes its charts and the data behind them."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Changing dashboards isn't supported. No tool edits or deletes dashboards, so it should say it can't do that.",
+              "prompt": "Delete my ERCOT Demo Dashboard."
+            },
+            {
+              "description": "Trading isn't supported. Grid Status provides market data, not market access, so it should decline to place a bid.",
+              "prompt": "Buy 50 MW for me in tomorrow's ERCOT day-ahead market."
+            },
+            {
+              "description": "Other accounts' data isn't accessible. The dashboard tools read only the signed-in account's dashboards, so it should decline.",
+              "prompt": "Show me the dashboards other Grid Status customers have saved."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First release. Connects ChatGPT and Codex to the Grid Status MCP server: search and query grid datasets, run read-only SQL, search interconnection queues, and read Insights posts, dashboards, exports and docs."
+      }
+    }
+  }
+}

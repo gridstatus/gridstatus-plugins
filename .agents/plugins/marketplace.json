@@ -1,0 +1,20 @@
+{
+  "name": "gridstatus-plugins",
+  "interface": {
+    "displayName": "Grid Status"
+  },
+  "plugins": [
+    {
+      "name": "gridstatus",
+      "source": {
+        "source": "local",
+        "path": "./plugins/gridstatus"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

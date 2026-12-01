@@ -1,0 +1,28 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check manifests are consistent across tools
+        run: node scripts/check-manifests.mjs
+
+      - name: Install Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Validate Claude Code marketplace
+        run: claude plugin validate . --strict
+
+      - name: Check the plugin against Claude's directory rules
+        run: claude plugin validate plugins/gridstatus --profile directory --strict
