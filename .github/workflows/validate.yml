@@ -18,11 +18,8 @@ jobs:
       - name: Check manifests are consistent across tools
         run: node scripts/check-manifests.mjs
 
-      - name: Install Claude Code CLI
-        run: npm install -g @anthropic-ai/claude-code
-
       - name: Validate Claude Code marketplace
-        run: claude plugin validate . --strict
+        run: npx --yes --package=@anthropic-ai/claude-code@2.1.333 claude plugin validate . --strict
 
       - name: Check the plugin against Claude's directory rules
-        run: claude plugin validate plugins/gridstatus --profile directory --strict
+        run: npx --yes --package=@anthropic-ai/claude-code@2.1.333 claude plugin validate plugins/gridstatus --profile directory --strict
