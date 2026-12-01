@@ -11,6 +11,5 @@
   "homepage": "https://docs.gridstatus.io/developers/ai-agents/mcp-server",
   "repository": "https://github.com/gridstatus/gridstatus-plugins",
   "license": "BSD-3-Clause",
-  "privacyPolicyUrl": "https://www.gridstatus.io/privacy-policy",
   "keywords": ["electricity", "energy", "power grid", "power markets", "lmp", "load", "fuel mix", "interconnection queue", "ercot", "caiso", "pjm", "miso", "nyiso", "eia"]
 }
