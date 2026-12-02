@@ -17,7 +17,7 @@
     "shortDescription": "Power grid and market data",
     "longDescription": "Grid Status has real-time and historical electricity grid data from the EIA and from North American ISOs, including CAISO, ERCOT, ISO-NE, MISO, NYISO, PJM, SPP, IESO and AESO. Ask about prices, load, fuel mix or forecasts, and the assistant finds the right dataset, queries it and answers with the numbers.\n\nIt can search datasets and their columns, then fetch rows with time ranges, filters and resampling. For bigger questions, it can run read-only SQL across datasets for aggregates, rankings and joins. It can also search interconnection queues for planned plants, their capacity and expected online dates. Other tools read Grid Status Insights posts and the dashboards saved to your account, return download links for daily bulk CSV exports, and search the Grid Status docs.\n\nSign in with your Grid Status account. There's no API key to create or paste. It works on every Grid Status plan, including Free, and sees the same datasets and features your plan includes. Dashboards, bulk CSV exports and SQL need a plan that includes them.\n\nAll tools are read-only except one, which sends a bug report or suggestion to the Grid Status team. No tool changes your account or dashboards.",
     "developerName": "Grid Status",
-    "category": "Productivity",
+    "category": "Data & Analytics",
     "capabilities": [
       "Search grid datasets and their columns",
       "Query rows with time ranges, filters and resampling",
