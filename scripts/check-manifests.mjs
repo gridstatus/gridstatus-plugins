@@ -91,6 +91,16 @@ for (const plugin of plugins) {
       err(`${plugin}: not listed in ${marketplaceFiles[tool]}`);
     }
   }
+  // Claude's directory refuses any other server field unless the publishing org is Verified.
+  const claudeServerFields = new Set(["type", "url", "headers", "timeout", "alwaysLoad", "oauth", "name", "title", "displayName", "description"]);
+  const mcpPath = join(root, "plugins", plugin, ".mcp.json");
+  if (existsSync(mcpPath)) {
+    for (const [name, server] of Object.entries(read(mcpPath).mcpServers ?? {})) {
+      for (const field of Object.keys(server).filter((f) => !claudeServerFields.has(f))) {
+        err(`${plugin}: .mcp.json server "${name}" has "${field}", which Claude's directory refuses from unverified organizations`);
+      }
+    }
+  }
   if (versions.size > 1) {
     err(`${plugin}: manifest versions disagree (${[...versions].join(", ")})`);
   }
