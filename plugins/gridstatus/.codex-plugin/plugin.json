@@ -34,8 +34,8 @@
     "termsOfServiceURL": "https://www.gridstatus.io/legal/terms_of_use.pdf",
     "defaultPrompt": [
       "What were ERCOT's highest real-time prices last week, and what was load in those hours?",
-      "How has solar's share of CAISO midday generation changed over the past two years?",
-      "List battery projects over 100 MW in the MISO interconnection queue."
+      "How have CAISO's midday solar output and curtailment changed by month over the past two years?",
+      "List active battery projects larger than 100 MW in the MISO interconnection queue."
     ],
     "composerIcon": "./assets/logo.png",
     "logo": "./assets/logo.png"
@@ -59,15 +59,15 @@
             },
             {
               "description": "Search an interconnection queue",
-              "prompt": "List battery storage projects over 100 MW in the MISO interconnection queue with expected online dates in 2027.",
+              "prompt": "List active battery storage projects larger than 100 MW in the MISO interconnection queue with expected online dates in 2027.",
               "tools_triggered": "gridstatus_search_interconnection_queue",
-              "expected_behavior": "Lists matching MISO projects with their capacity, status and expected online dates."
+              "expected_behavior": "Lists active MISO battery storage projects larger than 100 MW, with their capacity, state and expected online dates in 2027."
             },
             {
               "description": "Summarize Grid Status Insights posts",
-              "prompt": "Summarize what Grid Status Insights has written about PJM's capacity auctions.",
-              "tools_triggered": "gridstatus_search_insights, gridstatus_get_insight",
-              "expected_behavior": "Finds relevant Insights posts and summarizes them with links to each post."
+              "prompt": "Summarize what Grid Status Insights has written about PJM recently.",
+              "tools_triggered": "gridstatus_search_insights, optionally gridstatus_get_insight",
+              "expected_behavior": "Finds recent Insights posts about PJM and summarizes their main themes, with a link to each post."
             },
             {
               "description": "Read a saved dashboard",
