@@ -24,6 +24,14 @@ claude plugin validate . --strict
 claude plugin validate plugins/gridstatus --profile directory --strict
 ```
 
+OpenAI's plugin portal takes a ZIP and reads OAuth settings from the server entry in its `.mcp.json`. Claude's directory refuses that field from organizations it hasn't verified, so OpenAI's copy lives outside the plugin, in `openai/.mcp.json`. Build the ZIP with:
+
+```bash
+rm -f gridstatus-openai.zip
+(cd plugins/gridstatus && zip -r ../../gridstatus-openai.zip .codex-plugin assets README.md)
+(cd openai && zip ../gridstatus-openai.zip .mcp.json)
+```
+
 ## License
 
 BSD 3-Clause. See [LICENSE](LICENSE).

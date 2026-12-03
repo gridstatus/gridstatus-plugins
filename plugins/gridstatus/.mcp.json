@@ -2,17 +2,7 @@
   "mcpServers": {
     "gridstatus": {
       "type": "http",
-      "url": "https://api.gridstatus.io/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "client": {
-              "mode": "dcr"
-            }
-          }
-        }
-      }
+      "url": "https://api.gridstatus.io/mcp"
     }
   }
 }
